@@ -1,0 +1,19 @@
+# OAuth secrets and tokens — never commit these
+client_secrets.json
+.drive_token.pickle
+.gmail_token.pickle
+
+# Local Drive index (can be rebuilt with `python3 run.py index`)
+drive_index.json
+
+# Exported files
+*.csv
+downloads/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.venv/
+venv/
