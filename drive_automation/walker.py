@@ -81,7 +81,7 @@ def walk_drive(
     similar to os.walk.
     """
     service = _build_service(credentials)
-    _walk(service, root_folder_id, [], include_trashed, delay_seconds)
+    yield from _walk(service, root_folder_id, [], include_trashed, delay_seconds)
 
 
 def _walk(
