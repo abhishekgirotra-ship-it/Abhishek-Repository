@@ -94,6 +94,14 @@ def cmd_read(args):
         sys.stdout.buffer.write(data)
 
 
+def cmd_send_drafts(args):
+    from drive_automation.gmail_auth import get_gmail_credentials
+    from drive_automation.gmail_sender import approval_flow
+
+    creds = get_gmail_credentials(args.secrets)
+    approval_flow(creds)
+
+
 def cmd_download(args):
     from drive_automation.auth import get_oauth_credentials, get_service_account_credentials
     from drive_automation.reader import read_file
@@ -172,6 +180,12 @@ def main():
     p_read.add_argument("--mime", help="Override MIME type (optional)")
     _add_auth_args(p_read)
     p_read.set_defaults(func=cmd_read)
+
+    # send-drafts
+    p_sd = sub.add_parser("send-drafts", help="Review and send Gmail drafts with one-step approval")
+    p_sd.add_argument("--secrets", default="client_secrets.json",
+                      help="OAuth client-secrets JSON (default: client_secrets.json)")
+    p_sd.set_defaults(func=cmd_send_drafts)
 
     # download
     p_dl = sub.add_parser("download", help="Download a file by ID to disk")
