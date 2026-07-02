@@ -1,7 +1,7 @@
 # Google Drive Automation — Claude Code Guide
 
 This repo contains a full end-to-end automation system for reading and indexing
-Google Drive. Two modes are available:
+Google Drive, plus a weekly industry newsletter agent. Three modes are available:
 
 ---
 
@@ -112,6 +112,40 @@ python run.py download 1C9mzhp5FL_qrK_-d6tbI_IczF7TvXiqY --out ./downloads/
 
 ---
 
+## Mode 3 — Weekly industry newsletter agent
+
+A Claude Code skill that produces the weekly Auto-Tech / Used-Car /
+Vehicle-Ownership industry newsletter: ecosystem mapping, recent news &
+analyst commentary, last-reported financials, operating metrics, and
+public/private comps tables.
+
+- **Skill:** `.claude/skills/newsletter/SKILL.md` — run it with `/newsletter`
+  in an interactive Claude Code session, or as the prompt for a scheduled
+  session (see "Scheduling" below).
+- **Company universe:** `.claude/skills/newsletter/peers.md` — edit this file
+  directly to add/remove tracked companies; the skill re-reads it every run.
+- **Data sources:** live web research each run (news, analyst notes,
+  earnings releases) plus our own KPI Data Book / MIS pulled from Drive
+  (Mode 1) for Cars24's internal numbers.
+- **Publishing:** always renders a Claude artifact; also posts a condensed
+  version to a Slack channel via the Slack MCP tools once a target channel
+  is configured (not hardcoded — see the skill file).
+
+### Scheduling
+
+This session can create a job with the `CronCreate` tool, but that job is
+**session-scoped**: it lives only in this session's memory, dies as soon as
+the session ends, and auto-expires after 7 days regardless. It is useful for
+a short-lived test run, not for durable "every Monday, forever" automation.
+
+For real recurring automation, configure a **Trigger** for this repository
+in Claude Code on the web (scheduled trigger → runs `/newsletter` on a cron
+schedule → posts to the configured Slack channel). See
+https://code.claude.com/docs/en/claude-code-on-the-web for how triggers,
+environments, and sources are configured.
+
+---
+
 ## Repository structure
 
 ```
@@ -119,6 +153,11 @@ python run.py download 1C9mzhp5FL_qrK_-d6tbI_IczF7TvXiqY --out ./downloads/
 ├── run.py                         # CLI entry point
 ├── requirements.txt
 ├── CLAUDE.md                      # this file
+├── .claude/
+│   └── skills/
+│       └── newsletter/
+│           ├── SKILL.md           – newsletter agent orchestration (/newsletter)
+│           └── peers.md           – tracked company universe (editable)
 └── drive_automation/
     ├── __init__.py
     ├── auth.py        – OAuth & service-account credential helpers
